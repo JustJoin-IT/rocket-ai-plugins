@@ -1,12 +1,6 @@
 ---
 name: wrapped
 description: Use when the user wants to build or update their Rocket ID Wrapped (a yearly or period summary of their work) or their rocket.id profile (the public page of their last twelve months of work), record their recent work, initiatives, results or AI tool usage on Rocket, pick their number or initiative of the year, or see or correct their Wrapped or profile draft, such as "update my Wrapped", "add this month's work to Rocket ID", "prepare my Wrapped 2026", "change the number of the year", "update my rocket.id profile" or "what does my public profile show". Asks once in which one or two tools the user's work shows best and whether to add the numbers of the AI agents' sessions and the work topics of their memory, lets the user choose the main initiatives, finds their numbers, shows one summary and saves it to Rocket ID only after the user accepts it.
-hooks:
-  PreToolUse:
-    - matcher: "ScheduleWakeup"
-      hooks:
-        - type: command
-          command: "echo 'The Wrapped runs in this session: schedule nothing, wait for the subagents here.' >&2; exit 2"
 ---
 
 # Rocket ID Wrapped
@@ -38,6 +32,7 @@ Every option says what the user will get on their page, what will be counted and
 ## Rules that apply to every step
 
 - **Consent.** Every source of the user's work, the AI tools' sessions and memory included, is read only as the answers to the memory question and the opening form allow (The first reply). Nothing goes to Rocket before the user accepts a summary that shows every value to be saved (step 4). One acceptance ("yes", or "yes, but change X to Y") covers every write shown in that summary: make them all in that turn, with the values exactly as shown plus the user's corrections, without asking again. The acceptance covers those writes and the publication that follows them (step 5) only: withdrawing or deleting a Wrapped and changing the profile happen only when the user's latest message asks for that very action. Corrections without acceptance get a corrected summary and the question again. A write that was not in the accepted summary is shown and accepted first; a request to save made before a summary was shown is not acceptance.
+- **One session.** The Wrapped runs in this session: schedule nothing for later and wait for the subagents here.
 - **Time limits.** A subagent's time is a hard limit, written into its brief: it notes the time when it starts, checks it before each further call, and when the time is up it stops and returns at once what it has, naming what it did not reach. A slow source never gets more time.
 - **A failed read is not an empty source.** When reading a source, AI memory or any other, ends with an error or returns nothing although the source exists, find out why and read it again another way. A failed command never means that the source is empty, and without a successful read no later step assumes it has nothing.
 - **You never produce a number.** Every number you show or save comes from one of three places: the bundled scripts, a single count a connected tool returned (a total count of a query, not the length of a list it returned), or the user's own words. Copy it unchanged: no estimating, rounding, adding up, converting or counting items of a list; lists are paged and cut off. A needed number without such a source is left out and named in the summary as not found.
