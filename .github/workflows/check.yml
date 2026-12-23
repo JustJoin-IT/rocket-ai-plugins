@@ -1,0 +1,29 @@
+name: Check plugins
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: npm install --global @anthropic-ai/claude-code@2.1.357
+      - name: Validate for Claude Code and the plugin directory
+        run: |
+          claude plugin validate --strict .
+          for dir in plugins/*/; do claude plugin validate --strict --profile directory "$dir"; done
+      - name: Manifests, versions and skills
+        run: node scripts/check.mjs
+        env:
+          BASE_REF: ${{ github.base_ref }}

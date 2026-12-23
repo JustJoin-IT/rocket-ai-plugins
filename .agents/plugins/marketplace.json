@@ -1,0 +1,20 @@
+{
+  "name": "rocket",
+  "interface": {
+    "displayName": "Rocket"
+  },
+  "plugins": [
+    {
+      "name": "rocket-id",
+      "source": {
+        "source": "local",
+        "path": "./plugins/rocket-id"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

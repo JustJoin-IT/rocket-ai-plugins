@@ -1,0 +1,36 @@
+name: Release plugins
+
+# A merge to main publishes every plugin whose version has no release yet: one tag <plugin>-v<version> with a
+# Claude and a Codex package. Submitting a package to a plugin directory stays manual.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Build and publish new versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist
+          for dir in plugins/*/; do
+            name=$(jq -r .name "$dir/.claude-plugin/plugin.json")
+            version=$(jq -r .version "$dir/.claude-plugin/plugin.json")
+            tag="$name-v$version"
+            if gh release view "$tag" > /dev/null 2>&1; then echo "$tag already released"; continue; fi
+            (cd "$dir" && zip -qr "$GITHUB_WORKSPACE/dist/$name-claude-$version.zip" . -x '.codex-plugin/*' 'assets/composer-icon.png')
+            (cd "$dir" && zip -qr "$GITHUB_WORKSPACE/dist/$name-codex-$version.zip" . -x '.claude-plugin/*')
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$name $version" --generate-notes \
+              "dist/$name-claude-$version.zip" "dist/$name-codex-$version.zip"
+          done

@@ -1,0 +1,77 @@
+{
+  "name": "rocket-id",
+  "version": "1.1.2",
+  "description": "Rocket ID connects an assistant to the user's own Rocket account: job search across justjoin.it and rocketjobs.pl ranked against their profile and saved preferences, their career profile, a career identity drafted from their past sessions, their recruitment board, salary data and Rocket ID identity verification.",
+  "author": {
+    "name": "Rocket",
+    "url": "https://rocket.id"
+  },
+  "homepage": "https://rocket.id",
+  "keywords": [
+    "jobs",
+    "job search",
+    "job offers",
+    "career",
+    "cv",
+    "recruitment",
+    "salary",
+    "poland",
+    "praca",
+    "oferty pracy"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "rocket-id": {
+      "url": "https://mcp.rocket.id",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "authorizationUrl": "https://sso.rocketjobs.pl/connect/authorize",
+            "tokenUrl": "https://sso.rocketjobs.pl/connect/token",
+            "registrationUrl": "https://sso.rocketjobs.pl/connect/register",
+            "baseScopes": [
+              "openid",
+              "profile",
+              "email",
+              "offline_access"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "interface": {
+    "displayName": "Rocket ID",
+    "shortDescription": "Jobs that fit your profile",
+    "longDescription": "Rocket ID brings your Rocket account into the conversation. Search current job offers from justjoin.it and rocketjobs.pl, ranked against your career profile and saved preferences; read and update your profile, or draft it from your past sessions; follow the offers you saved, applied to or were matched with on your recruitment board; check salaries for a role; and verify your identity with mObywatel. Everything works only on your own account, and changes to your saved data are made only after you confirm them.",
+    "developerName": "Rocket",
+    "category": "Productivity",
+    "capabilities": [
+      "Search job offers ranked against your profile and preferences",
+      "Read and update your career profile",
+      "Draft your career identity from your past sessions",
+      "Track offers on your recruitment board",
+      "Check salary ranges for a role",
+      "Verify your identity with Rocket ID (mObywatel)"
+    ],
+    "websiteURL": "https://rocket.id",
+    "supportURL": "https://rocket.id/kontakt",
+    "privacyPolicyURL": "https://rocket.id/privacy",
+    "termsOfServiceURL": "https://rocket.id/terms",
+    "defaultPrompt": [
+      "Find job offers that match my profile",
+      "What do you know about my career profile?",
+      "Show my recruitment board"
+    ],
+    "brandColor": "#5D0ABE",
+    "brandColorDark": "#FF5E9B",
+    "composerIcon": "./assets/composer-icon.png",
+    "logo": "./assets/logo.png"
+  },
+  "repository": "https://github.com/JustJoin-IT/rocket-ai-plugins",
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "rocket",
+  "owner": {
+    "name": "Rocket",
+    "url": "https://rocket.id"
+  },
+  "metadata": {
+    "description": "Rocket plugins for candidates: Rocket ID for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "rocket-id",
+      "source": "./plugins/rocket-id",
+      "description": "Job search ranked against your Rocket profile, your career profile and career identity, recruitment board, salary data and Rocket ID identity verification.",
+      "version": "1.1.2",
+      "category": "productivity",
+      "keywords": ["jobs", "job search", "career", "recruitment", "rocket-id"]
+    }
+  ]
+}

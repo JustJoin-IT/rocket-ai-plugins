@@ -1,0 +1,36 @@
+{
+  "name": "rocket-id",
+  "displayName": "Rocket ID",
+  "version": "1.1.2",
+  "description": "Rocket ID connects Claude to the user's own Rocket account: job search across justjoin.it and rocketjobs.pl ranked against their profile and saved preferences, their career profile, a career identity drafted from their past sessions, their recruitment board, salary data and Rocket ID identity verification.",
+  "author": {
+    "name": "Rocket",
+    "url": "https://rocket.id"
+  },
+  "homepage": "https://rocket.id",
+  "keywords": [
+    "jobs",
+    "job search",
+    "job offers",
+    "career",
+    "cv",
+    "recruitment",
+    "salary",
+    "poland",
+    "praca",
+    "oferty pracy"
+  ],
+  "icon": "./assets/logo.png",
+  "supportUrl": "https://rocket.id/kontakt",
+  "privacyPolicyUrl": "https://rocket.id/privacy",
+  "termsOfServiceUrl": "https://rocket.id/terms",
+  "skills": "./skills/",
+  "mcpServers": {
+    "rocket-id": {
+      "type": "http",
+      "url": "https://mcp.rocket.id"
+    }
+  },
+  "repository": "https://github.com/JustJoin-IT/rocket-ai-plugins",
+  "license": "Apache-2.0"
+}
