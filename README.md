@@ -1,4 +1,4 @@
-# Rocket LLM plugins
+# Rocket AI plugins
 
 Plugins that bring a candidate's Rocket account into AI assistants. One plugin folder serves both **Claude Code**
 (`.claude-plugin/plugin.json`) and **Codex** (`.codex-plugin/plugin.json`) with one shared `skills/` folder. The Claude
