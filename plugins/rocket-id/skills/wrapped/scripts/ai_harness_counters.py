@@ -34,17 +34,16 @@ except ImportError:
 HOME = Path.home()
 
 
-def config_dirs(default, variable):
-    """The default folder and, when the variable names another, that one too: one computer may hold several accounts."""
+def config_dirs(default, named):
+    """The default folder and, when the host's variable names another, that one too: one computer may hold several accounts."""
     dirs = [default]
-    named = os.environ.get(variable)
     if named and Path(named).resolve() != default.resolve():
         dirs.append(Path(named))
     return dirs
 
 
-CLAUDE_DIRS = config_dirs(HOME / ".claude", "CLAUDE_CONFIG_DIR")
-CODEX_DIRS = config_dirs(HOME / ".codex", "CODEX_HOME")
+CLAUDE_DIRS = config_dirs(HOME / ".claude", os.environ.get("CLAUDE_CONFIG_DIR"))
+CODEX_DIRS = config_dirs(HOME / ".codex", os.environ.get("CODEX_HOME"))
 GEMINI_DIR = Path(os.environ.get("GEMINI_CLI_HOME") or HOME) / ".gemini"
 CURSOR_USER_DIR = Path(os.environ.get("CURSOR_USER_DIR") or (HOME / "Library" / "Application Support" / "Cursor" / "User" if sys.platform == "darwin"
                                                             else HOME / ".config" / "Cursor" / "User"))
