@@ -21,6 +21,13 @@ These instructions are for Codex in `JustJoin-IT/rocket-ai-plugins`: Rocket plug
 - Changes reach `main` only through a reviewed pull request. A merge to `main` publishes every plugin version without a release (tag `<plugin>-v<version>` with a Claude and a Codex ZIP) after a maintainer approves the `release` environment.
 - The license is Apache-2.0 (`LICENSE` and `NOTICE` at the root and in each plugin folder); the Rocket names and logos stay outside it.
 
+## Claude Directory
+
+- The Claude Directory plugin is submitted from `JustJoin-IT/rocket-ai-plugins`, branch `claude-directory`, plugin path `plugins/rocket-id`: a Claude-only copy of the plugin without `.codex-plugin/plugin.json` and without hooks, updated with each release.
+- Until the organization is Verified, the directory blocks a plugin with a hook of type `command`, a SKILL.md frontmatter key outside its allowed list (such as `hooks`), or a file outside its allowed list (`.codex-plugin/plugin.json` and scripts such as `.py`).
+- Verified or not, it refuses a plugin that reads an environment variable whose name is chosen at run time and also declares an MCP server: the scanner reads that as a credential leaving the machine.
+- Its warnings for `icon`, `privacyPolicyUrl`, `supportUrl` and `termsOfServiceUrl` need no action; the directory reads these fields.
+
 ## Commits
 
 Use emoji-enhanced Conventional Commits with the emoji from gitmoji, for example `✨ feat: add career-identity skill`. Keep subjects under 72 characters.
