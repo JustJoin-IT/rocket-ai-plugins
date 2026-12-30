@@ -1,6 +1,6 @@
 {
   "name": "rocket-id",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Rocket ID connects an assistant to the user's own Rocket account: job search across justjoin.it and rocketjobs.pl ranked against their profile and saved preferences, their career profile, a career identity drafted from their past sessions, their recruitment board, salary data and Rocket ID identity verification.",
   "author": {
     "name": "Rocket",
